@@ -42,7 +42,9 @@ More complete documentation on this function is provided in the API reference se
 3. It configures the SPI port according to the settings specified in `settings`.
 
 ## Transferring data
-Data that is to be sent over SPI is first written to the the TxBuffer provided to `beginTransaction()` using the `write` functions. Once the data packet you wish to transfer is written to the buffer, the user can then initiate the transfer by setting the slave select pin high or low and calling `transfer()`. After the transfer complete, the user can read the data written to it by the SPI slave by calling the `read` functions. **Note:** To prevent erroneous writes to the slave, it may be a good idea to assert the slave select pin immediately before transfer is called, and reset it immediately after it returns. These steps can be repeated any number of times.
+Data that is to be sent over SPI is first written to the the TxBuffer provided to `beginTransaction()` using the `write` functions. Once the data packet you wish to transfer is written to the buffer, the user can then initiate the transfer by setting the slave select pin high or low and calling `transfer()`. After the transfer complete, the user can read the data written to it by the SPI slave by calling the `read` functions. These steps can be repeated any number of times.
+
+**Note:** To prevent erroneous writes to the slave, it may be a good idea to assert the slave select pin immediately before transfer is called, and reset it immediately after it returns.
 
 ## Ending a Transaction
 After your code has completed transferring to that specific sensor, call `endTransaction()` to reset the port to its initial state so that a new transaction can be begun. Calling `endTransaction()` also surrenders possession of the DMA channels should any other peripheral need them.
