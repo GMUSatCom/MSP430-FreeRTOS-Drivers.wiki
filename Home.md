@@ -28,7 +28,7 @@ This library can be used with any build system by copy and pasting it into your 
    * Data Structures:
      * Ring Buffer
    * Algorithms:
-     * Hamming ECC (Coming Soon)
+     * Forward Error Correction Algorithms (Coming soon...)
 * Porting Guides:
    * Writing a Port File (Coming soon...)
    * Porting non-FRAM MSP430s (Coming soon...)
