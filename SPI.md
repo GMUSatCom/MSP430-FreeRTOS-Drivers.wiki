@@ -64,13 +64,13 @@ __________________________________________
 
 **Complexity:** O(1)
 
-**Blocking:** Will block if the DMA channels requested in SPI_Settings are not available.
+**Blocking:** Will block if the DMA channels requested in SPI_Settings are not available. Blocks for a maximum of 2*`msToWait` milliseconds if msToWait is positive. If msToWait is negative, it blocks indefinitely until the DMA channels are free.
 
 Initializes the SPI port and it's DMA channels according to the `settings` provided. Four default settings are already provided to enable users to quickly configure the SPI port for commonly used SPI Modes. Those default settings are `SPI_MODE0`, `SPI_MODE1`, `SPI_MODE2`and `SPI_MODE3`. The settings correspond to the commonly accepted SPI Modes found [here](https://en.wikipedia.org/wiki/Serial_Peripheral_Interface#Clock_polarity_and_phase) and initialize the port to run at half the speed of the SMCLK.
 
 This function can block if the DMA ports requested in the SPI_Settings struct are not available when the function is called. If `msToWait` is positive, the function will block for at most `msToWait` milliseconds. If `msToWait` is negative, the function will block indefinitely until the DMA channels are available.
 
-This function returns `NO_ERR` upon successful initialization, returns `UNSUPPORTED_FEATURE` upon the use of features currently in development and returns `FREQ_TOO_HIGH` if the clock speed exceeds half of the source clock speed. **NOTE:** in the future, this library will be updated to only return `FREQ_TOO_HIGH` if the speed exceeds half the MCLK speed.
+This function returns `NO_ERR` upon successful initialization, returns `UNSUPPORTED_FEATURE` upon the use of features currently in development and returns `FREQ_TOO_HIGH` if the clock speed exceeds half of the source clock speed. If either DMA channel requested is not free and the msToWait timer expires, it returns `RX_DMA_NOT_FREE` and `TX_DMA_NOT_FREE` respectively. **NOTE:** in the future, this library will be updated to only return `FREQ_TOO_HIGH` if the speed exceeds half the MCLK speed.
 
 For more information on the SPI_Settings struct look below.
 
@@ -183,3 +183,20 @@ __________________________________________
 **Size:** 2 bytes
 
 **Allowed Values:** `ClockPhase::CPHA_1` or `ClockPhaes::CPHA_0`
+
+__________________________________________
+
+**`SPI_Settings`**
+
+**Size:** 18 Bytes including alignment padding
+
+**Data Members:**
+* `int clockSelect`: Allowed values are UCSSEL__SMCLK, UCSSEL__ACLK, UCSSEL__MCLK or any other sources available on your MSP430.
+* `unsigned int ClockDivisor`: This is the prescalar for the selected clock. The SPI datarate is equal to the source clock frequency divided by `ClockDivisor`. The minimum value is 2.
+*`ClockPolarity polarity`: The polarity of the clock. Takes effect after the first call to `transfer()`.
+*`ClockPhase phase`: The phase of the clock. Takes effect after the first call to `transfer()`.
+*`BitOrder order`: The order bits are sent over SPI. Either most significant bit first or least significant bit first.
+*`Role role`: Whether the MSP430 is the maste or the slave.
+*`CharacterSize chSize`: Are characters 7 or 8 bits in length.
+*`uint8_t DMARxChannel`: The DMA channel used for reading. Allowed values are 0-3. Some MSP430s have up to 8 DMA channels, of which any given eUSCI_A module is able to use 4 of them. Setting this value to 0 causes `beginTransaction()` to select the lowest possible DMA channel for use, setting it to 1 causes it to pick the second lowest and so on.
+*`uint8_t DMATxChannel:` The DMA channel used for writing. Allowed values are 0-3. Some MSP430s have up to 8 DMA channels, of which any given eUSCI_A module is able to use 4 of them. Setting this value to 0 causes `beginTransaction()` to select the lowest possible DMA channel for use, setting it to 1 causes it to pick the second lowest and so on.
