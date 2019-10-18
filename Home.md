@@ -19,7 +19,9 @@ This library can be used with any build system by copy and pasting it into your 
    * ADC (Coming soon...)
    * CRC16 (Coming soon...)
    * CRC32 (Coming soon...)
-   * AES (Coming soon...)
+   * AES128 (Coming soon...)
+   * AES256 (Coming soon...)
+   * Random Number Generator (Coming soon...)
 * Sensor Drivers:
    * Coming soon...
 * Porting Guides:
