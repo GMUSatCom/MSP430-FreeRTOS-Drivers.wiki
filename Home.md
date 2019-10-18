@@ -20,4 +20,5 @@ This library can be used with any build system by copy and pasting it into your 
 * Sensor Drivers:
    * Coming soon...
 * Porting Guides:
-   * Coming soon...
+   * Writing a Port File (Coming soon...)
+   * Porting non-FRAM MSP430s (Coming soon...)
