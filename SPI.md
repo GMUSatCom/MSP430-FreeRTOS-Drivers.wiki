@@ -192,14 +192,22 @@ __________________________________________
 
 **Data Members:**
 * `int clockSelect`: Allowed values are UCSSEL__SMCLK, UCSSEL__ACLK, UCSSEL__MCLK or any other sources available on your MSP430.
+
 * `unsigned int ClockDivisor`: This is the prescalar for the selected clock. The SPI datarate is equal to the source clock frequency divided by `ClockDivisor`. The minimum value is 2.
+
 *`ClockPolarity polarity`: The polarity of the clock. Takes effect after the first call to `transfer()`.
+
 *`ClockPhase phase`: The phase of the clock. Takes effect after the first call to `transfer()`.
+
 *`BitOrder order`: The order bits are sent over SPI. Either most significant bit first or least significant bit first.
+
 *`Role role`: Whether the MSP430 is the maste or the slave.
+
 *`CharacterSize chSize`: Are characters 7 or 8 bits in length.
-*`uint8_t DMARxChannel`: The DMA channel used for reading. Allowed values are 0-3. Some MSP430s have up to 8 DMA channels, of which any given eUSCI_A module is able to use 4 of them. Setting this value to 0 causes `beginTransaction()` to select the lowest possible DMA channel for use, setting it to 1 causes it to pick the second lowest and so on.
-*`uint8_t DMATxChannel:` The DMA channel used for writing. Allowed values are 0-3. Some MSP430s have up to 8 DMA channels, of which any given eUSCI_A module is able to use 4 of them. Setting this value to 0 causes `beginTransaction()` to select the lowest possible DMA channel for use, setting it to 1 causes it to pick the second lowest and so on.
+
+*`uint8_t DMARxChannel`: The DMA channel used for reading. Allowed values are 0-3. Some MSP430s have up to 8 DMA channels, of which any given eUSCI_A module is able to use 4 of them. Setting this value to 0 causes `beginTransaction()` to select the lowest possible DMA channel for use, setting it to 1 causes it to pick the second lowest and so on. Lower DMA channel numbers have higher priorities, so generally speaking lower channel numbers are better.
+
+*`uint8_t DMATxChannel:` The DMA channel used for writing. Allowed values are 0-3. Some MSP430s have up to 8 DMA channels, of which any given eUSCI_A module is able to use 4 of them. Setting this value to 0 causes `beginTransaction()` to select the lowest possible DMA channel for use, setting it to 1 causes it to pick the second lowest and so on. Lower DMA channel numbers have higher priorities, so generally speaking lower channel numbers are better.
 
 ## Planned Features
 * The ability to automatically transmit a certain number of dummy bytes after written bytes. This should allow the user to save space by reducing the size of the TxBuffer. 
