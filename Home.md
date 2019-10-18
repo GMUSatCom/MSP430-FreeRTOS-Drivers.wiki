@@ -17,6 +17,8 @@ This library can be used with any build system by copy and pasting it into your 
    * Timers (Coming soon...)
    * RTC (Coming soon...)
    * ADC (Coming soon...)
+   * CRC16 (Coming soon...)
+   * CRC32 (Coming soon...)
 * Sensor Drivers:
    * Coming soon...
 * Porting Guides:
