@@ -24,6 +24,11 @@ This library can be used with any build system by copy and pasting it into your 
    * Random Number Generator (Coming soon...)
 * Sensor Drivers:
    * Coming soon...
+* Software Drivers:
+   * Data Structures:
+     * Ring Buffer
+   * Algorithms:
+     * Hamming ECC (Coming Soon)
 * Porting Guides:
    * Writing a Port File (Coming soon...)
    * Porting non-FRAM MSP430s (Coming soon...)
