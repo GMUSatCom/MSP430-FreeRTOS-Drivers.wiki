@@ -9,7 +9,7 @@ This library can be used with any build system by copy and pasting it into your 
 ## Documentation Links
 
 * MSP430 Peripheral Drivers:
-   * UART
+   * [UART](https://github.com/GMUSatCom/MSP430-FreeRTOS-Drivers/wiki/UART)
    * SPI
 * Sensor Drivers:
    * Coming soon...
