@@ -191,6 +191,7 @@ __________________________________________
 **Size:** 18 Bytes including alignment padding
 
 **Data Members:**
+
 * `int clockSelect`: Allowed values are UCSSEL__SMCLK, UCSSEL__ACLK, UCSSEL__MCLK or any other sources available on your MSP430.
 
 * `unsigned int ClockDivisor`: This is the prescalar for the selected clock. The SPI datarate is equal to the source clock frequency divided by `ClockDivisor`. The minimum value is 2.
@@ -210,7 +211,11 @@ __________________________________________
 *`uint8_t DMATxChannel:` The DMA channel used for writing. Allowed values are 0-3. Some MSP430s have up to 8 DMA channels, of which any given eUSCI_A module is able to use 4 of them. Setting this value to 0 causes `beginTransaction()` to select the lowest possible DMA channel for use, setting it to 1 causes it to pick the second lowest and so on. Lower DMA channel numbers have higher priorities, so generally speaking lower channel numbers are better.
 
 ## Planned Features
+
 * The ability to automatically transmit a certain number of dummy bytes after written bytes. This should allow the user to save space by reducing the size of the TxBuffer. 
+
 * Mutex functions to protect the SPI port.
+
 * SPI slave mode support.
+
 * eUSCI_B support.
