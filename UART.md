@@ -86,6 +86,16 @@ This function returns the current baudrate of the UART port.
 
 _________________________________________
 
+**`void IRQHandler()`**
+
+**Complexity:** O(1)
+
+**Blocking:** Non-blocking
+
+This function is the interrupt handler for UART. Must be called inside the appropriate eUSCI_A interrupt.
+
+_________________________________________
+
 **`uint8_t read()`**
 
 **Complexity:** O(1)
