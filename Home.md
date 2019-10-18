@@ -4,7 +4,7 @@ Welcome! This is the home page for GMU SatCom's RTOS-aware MSP430 driver library
 
 ## Usage Instructions
 
-This library can be used with any build system by copy and pasting it into your existing source directory. The only thing you have to do to make it work is ensure that the "FreeRTOSvX.Y-MSP430/include" folder is added as an include directory to the project.
+This library can be used with any build system by copy and pasting it into your existing source directory. The only thing you have to do to make it work is ensure that the "FreeRTOSvX.Y-MSP430/include" folder is added as an include directory to the project. **Note** currently there aren't port files available to enable using this library, in the near future (next few weeks) we will make the MSP430FR5994 & MSP430FR5969 port files available.
 
 ## Documentation Links
 
