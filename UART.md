@@ -23,15 +23,15 @@ To use these features is fairly simple. First, you must instantiate a UART objec
 
 For example, to initialize the backchannel UART on the MSP430FR5994 launchpad, you need to construct a UART object like so:
 
-`uint8_t TxBufferInternal[64];`
+> uint8_t TxBufferInternal[64];
 
-`uint8_t RxBufferInternal[64];`
+> uint8_t RxBufferInternal[64];
 
-`RingBuffer<uint8_t> RxBuffer(RxBufferInternal, (size_t)64);`
+> RingBuffer<uint8_t> RxBuffer(RxBufferInternal, (size_t)64);
 
-`RingBuffer<uint8_t> TxBuffer(TxBufferInternal, (size_t)64);`
+> RingBuffer<uint8_t> TxBuffer(TxBufferInternal, (size_t)64);
 
-`SatLib::UART Serial(0, &TxBuffer, &RxBuffer);`
+> SatLib::UART Serial(0, &TxBuffer, &RxBuffer);
 
 This initializes the UART object by telling it what module to use and gives it memory to work with. After this you must call begin() to initialize the eUSCI_A hardware.
 
