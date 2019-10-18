@@ -1,5 +1,5 @@
 # UART Driver
-This is a guide in using the UART driver in your program. This guide contains basic usage instructions for the UART driver and an API reference for the driver. The following is a quick summary of the attribute of the driver:
+This is a guide in using the UART driver in your program. This guide contains basic usage instructions for the UART driver and an API reference for the driver. The following is a quick summary of the attributes of the driver:
  * **Thread Safety:** This class is not thread-safe, objects should be mutex protected.
  * **Interrupts:** Uses the Rx and Tx interrupts for the eUSCI_A modules. **DO NOT CALL ANY FUNCTION EXCEPT IRQHandler() FROM AN INTERRUPT!**
  * **RTOS Errata:** begin() can be called when the RTOS is not running, but every other function requires the task scheduler to be started before use. 
