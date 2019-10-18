@@ -11,6 +11,12 @@ This library can be used with any build system by copy and pasting it into your 
 * MSP430 Peripheral Drivers:
    * [UART](https://github.com/GMUSatCom/MSP430-FreeRTOS-Drivers/wiki/UART)
    * [SPI](https://github.com/GMUSatCom/MSP430-FreeRTOS-Drivers/wiki/SPI)
+   * I2C (This is unsafe to use in space, so it's low priority to add this)
+   * GPIO (Coming soon...)
+   * Clock System (Coming soon...)
+   * Timers (Coming soon...)
+   * RTC (Coming soon...)
+   * ADC (Coming soon...)
 * Sensor Drivers:
    * Coming soon...
 * Porting Guides:
