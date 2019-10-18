@@ -164,5 +164,9 @@ _________________________________________
 
 Writes at most `size` bytes from an array stored at `buf`. Writes until the TxBuffer is full. Returns the number of bytes actually written to UART. This function can complete before all the bytes are written over UART, to block until all bytes have been written to the UART port call `waitOnTx()`.
 
-
 ## Planned Features
+
+1. Will add optional mutex functions to the UART class, allowing tasks to arbitrate control over the peripheral.
+2. Will add the ability to set parity settings, bit order and character size.
+3. Will add the ability to register a callback function for parity errors.
+4. Will fix the bug that requires you to wait for previous writes to complete before writing again.
