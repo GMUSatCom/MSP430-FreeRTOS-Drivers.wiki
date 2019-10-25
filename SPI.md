@@ -1,7 +1,7 @@
 # SPI Peripheral Library
 This is a guide for using the SPI driver for your program. This guide contains basic usage instructions for the SPI driver and an API reference for the driver. The following is a quick summary of the attributes of the driver.
 * **Thread Safety:** This class is not thread-safe, objects should be mutex protected.
-* **Interrupts:** This class uses DMA instead of interrupts to enable fast communication at low power. It is possible to call read and write from an ISR, but it isn't possible to call transfer from an ISR. We advise that you not use any of these functions in an ISR.
+* **Interrupts:** This class uses DMA instead of interrupts to enable fast communication at low power. It is possible to call read and write from an ISR, but it isn't possible to call transfer from an ISR. We advise that you not use any of these functions in an ISR. In order for this to work properly, the DMA_IRQHandler() function must be called by the DMA IRQ since we use the IRQ to tell when transfers complete.
 * **RTOS Errata:** The RTOS must be running before you call any of the functions in this driver.
 * **Known Bugs:** None that we are aware of currently. Submit any bug reports as issues.
 * **Errata:** On some MSP430s, configuring the pins causes them to briefly go high before the transaction starts. This should not cause issues with sensors or other devices though since this happens very briefly and does not imitate an SPI transaction.
