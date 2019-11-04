@@ -25,10 +25,13 @@ Where `type` can be either `ModuleType::A` or `ModuleType::B` and `moduleNumber`
 ### Transaction Model
 The SPI driver breaks up communication into a series of transactions between the master and slave. Transactions themselves are broken up further into a series of transfers. For example, to send data over a radio one might do the following:
 1. Begin a transaction with the radio.
-2. Transfer the data you want to send to the radio.
-3. Read back the data you want to receive from the radio.
-4. Repeat steps 2 & 3 until some condition is satisfied.
-5. End the transaction.
+2. Write data that you want to send to the radio using the `write()` functions.
+3. Set the slave select pin.
+4. Transfer the data you want to send to the radio using `transfer()`.
+5. Unset the slave select pin.
+6. Read back the data you want to receive from the radio using the `read()` functions.
+7. Repeat steps 2 - 4 until some condition is satisfied.
+8. End the transaction.
 
 Importantly, this can be done for any number of sensors provided that enough slave select pins are available. SPI transfer settings are set on a per-transaction basis, so different sensors with different data rates and settings can be used on the same SPI port.
 
