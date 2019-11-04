@@ -8,7 +8,7 @@ This library can be used with any build system by copy and pasting it into your 
 
 ## Documentation Links
 * General:
-   * [FAQ](https://github.com/GMUSatCom/MSP430-FreeRTOS-Drivers/wiki/Frequently-Asked-Questions)(More coming soon...)
+   * [FAQ](https://github.com/GMUSatCom/MSP430-FreeRTOS-Drivers/wiki/Frequently-Asked-Questions) (More coming soon...)
    * Basic FreeRTOS tutorial (Coming soon...)
 * MSP430 Peripheral Drivers:
    * [UART](https://github.com/GMUSatCom/MSP430-FreeRTOS-Drivers/wiki/UART)
