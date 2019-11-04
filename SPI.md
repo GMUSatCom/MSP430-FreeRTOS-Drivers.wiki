@@ -30,7 +30,7 @@ The SPI driver breaks up communication into a series of transactions between the
 4. Transfer the data you want to send to the radio using `transfer()`.
 5. Unset the slave select pin.
 6. Read back the data you want to receive from the radio using the `read()` functions.
-7. Repeat steps 2 - 4 until some condition is satisfied.
+7. Repeat steps 2 - 6 until some condition is satisfied.
 8. End the transaction.
 
 Importantly, this can be done for any number of sensors provided that enough slave select pins are available. SPI transfer settings are set on a per-transaction basis, so different sensors with different data rates and settings can be used on the same SPI port.
